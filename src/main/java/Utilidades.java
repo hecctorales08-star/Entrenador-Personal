@@ -4,44 +4,101 @@ import java.util.Scanner;
  * Clase con métodos de utilidad para la entrada de datos por teclado y el manejo de días de la semana.
  */
 public class Utilidades {
+
+    /**
+     * Muestra un mensaje y lee la linea completa por teclado
+     * @param teclado scanner para leer por teclado
+     * @param s mensaje que se quiere mostrar al usuario
+     * @return la cadena introducida por el usuario
+     */
     public static String leerCadena(Scanner teclado, String s) {
         // Muestra un mensaje y lee una cadena (línea completa) por teclado
-        System.out.println(s);
+        System.out.print(s);
         return teclado.nextLine();
     }
 
+    /**
+     * Muestra un mensaje y leer un número entero dentro del rango
+     * @param teclado scanner para leer por teclado
+     * @param mensaje texto que se muestra al usuario
+     * @param minimo valor mínimo permitido
+     * @param maximo valor máximo permitido
+     * @return número entero leído dentro del rango
+     */
     public static int leerNumero(Scanner teclado, String mensaje, int minimo, int maximo) {
         // Muestra un mensaje y lee un número por teclado (si no es un número o está fuera de rango, vuelve a
         // solicitarlo)
-        System.out.println(mensaje);
-        int numero = teclado.nextInt();
+
+        int numero = 0;
+        boolean esCorrecto = false;
+
         do {
-            teclado = new Scanner(System.in);
-            if (numero < minimo || numero > maximo){
-                System.out.println("Numero fuera de rango o no es un número");
+            System.out.print(mensaje);
+            String texto = teclado.nextLine();
+            try {
+                numero = Integer.parseInt(texto);
+                if (numero >= minimo && numero <= maximo){
+                    esCorrecto = true;
+                }
+            } catch (NumberFormatException e) {
             }
-        } while(numero < minimo || numero > maximo);
 
-        return numero; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO LEÍDO
+        } while (!esCorrecto);
+        return numero;
+
     }
 
+    /**
+     * Pide la inicial de uno de los dias de la semana hasta que sea válida y devuelve su posición
+     * @param teclado scanner para leer por teclado
+     * @param mensaje texto que se muestra al usuario
+     * @return posición del día entre 0 y 6
+     */
     public static int leerDiaDeLaSemana(Scanner teclado, String mensaje) {
-        // Muestra un mensaje, lee un día de la semana por teclado (L, M, X, J, V, S, D) y devuelve su posición
-        System.out.println(mensaje);
 
-        // dentro de la semana (0-6). Si la entrada no es válida, vuelve a solicitarla
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA LEÍDO
+        int posicion = -1;
+        do {
+            System.out.print(mensaje);
+            String dia = teclado.nextLine();
+            posicion = diaSemanaAPosicion(dia);
+
+        } while (posicion == -1);
+        return posicion;
+
     }
 
+
+    /**
+     * Convierte la inicial de un día (L,M,X,J,V,S,D) en su posición en el array
+     * @param dia letra del día de la semana
+     * @return posición del 0 al 6 y -1 si este no es válido
+     */
     public static int diaSemanaAPosicion(String dia) {
-        // Devuelve la posición de un día de la semana (L, M, X, J, V, S, D) dentro de la semana (0-6),
-        // o -1 si no es un día válido
-        return 0; // @todo MODIFICAR PARA DEVOLVER LA POSICIÓN DEL DÍA DE LA SEMANA
+        String[] diasSemana ={"L","M","X","J","V","S","D"};
+        int posicion = -1;
+        if (dia != null){
+            String letra = dia.toUpperCase();
+            for (int i = 0; i < diasSemana.length; i++){
+                if(diasSemana[i].equals(letra)){
+                    posicion = i;
+                }
+            }
+        }
+        return posicion;
     }
 
+
+    /**
+     * Convierte una posición en el nombre completo del día de la semana
+     * @param pos posición del día (0 al 6)
+     * @return nombre del día
+     */
     public static String posicionADiaSemana(int pos) {
-        // Devuelve el día de la semana (Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo)
-        // correspondiente a una posición dentro de la semana (0-6), o "Desconocido" si no es válida
-        return null; // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA
+        String[] nombresDias = {"Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"};
+        String dia = "Desconocido";
+        if (pos >= 0 && pos < nombresDias.length){
+            dia = nombresDias[pos];
+        }
+        return dia;
     }
 }
