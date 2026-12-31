@@ -95,17 +95,16 @@ public class Rutina {
     public String toRawString() {
         String resultado = nombre + "\n";
 
-        resultado += numEjercicios + "\n";
-        for (int i = 0; i < numEjercicios; i++) {
-            resultado += ejercicios[i] + "\n";
-        }
+       for (int i = 0; i < numEjercicios; i++){
+           resultado += ejercicios[i] + "\n";
+       }
+       resultado += "ESTIRAMIENTOS\n";
+       for (int i = 0; i < numEstiramientos; i++){
+           resultado += estiramientos[i] + "\n";
+       }
 
-        resultado += numEstiramientos + "\n";
-        for (int i = 0; i < numEstiramientos; i++) {
-            resultado += estiramientos[i] + "\n";
-        }
-
-        return resultado;
+       resultado += "=====\n";
+       return resultado;
     }
 
     public int getMaxEjercicios() {

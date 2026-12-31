@@ -20,13 +20,15 @@ public class CatalogoDeRutinas {
      * @return true si se ha añadido y false si el catálogo está lleno
      */
     public boolean agregarRutina(Rutina rutina) {
-        if (catalogoCompleto()){
-            System.out.println("Error: el catálogo de rutinas está completo");
-            return false;
-        }
-
-        rutinas[numRutinas] = rutina;
-        numRutinas++;
+       if (rutina == null){
+           return false;
+       }
+       if (catalogoCompleto()){
+           System.out.println("No se pueden añadir más rutinas.");
+           return false;
+       }
+       rutinas[numRutinas] = rutina;
+       numRutinas++;
         return true;
     }
 
@@ -63,8 +65,15 @@ public class CatalogoDeRutinas {
     public void guardarRutinasEnArchivo(String nombreArchivo) throws IOException {
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(nombreArchivo))){
             for ( int i = 0; i < numRutinas; i++){
-                bw.write(rutinas[i].toRawString());
-                bw.newLine();
+                String raw = rutinas[i].toRawString();
+                if (!raw.endsWith("\n")){
+                    raw += "\n";
+                }
+                bw.write(raw);
+                if (!raw.endsWith("=====\n")){
+                    bw.write("=====\n");
+                }
+
             }
         }
     }
@@ -81,14 +90,35 @@ public class CatalogoDeRutinas {
             String linea;
 
             while ((linea = br.readLine()) != null){
-                if ( linea.trim().isEmpty()){
-                    continue;
-                } if (catalogoCompleto()){
+                if (catalogoCompleto()){
                     break;
                 }
+                linea = linea.trim();
+                if (linea.isEmpty()){
+                    continue;
+                }
 
-                String[] partes = linea.split(";");
-                Rutina rutina = new Rutina(partes[0], maxEjercicios, maxEstiramientos);
+                Rutina rutina = new Rutina(linea,maxEjercicios,maxEstiramientos);
+                boolean enEstiramientos = false;
+
+                while ((linea = br.readLine()) != null) {
+                    linea = linea.trim();
+                    if (linea.equals("=====")){
+                        break;
+                    }
+                    if (linea.equals("ESTIRAMIENTOS")){
+                        enEstiramientos = true;
+                        continue;
+                    }
+                    if (linea.isEmpty()){
+                        continue;
+                    }
+                    if (!enEstiramientos){
+                        rutina.agregarEjercicio(linea);
+                    } else {
+                        rutina.agregarEstiramiento(linea);
+                    }
+                }
                 agregarRutina(rutina);
             }
         }

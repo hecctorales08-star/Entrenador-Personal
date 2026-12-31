@@ -22,7 +22,7 @@ public class InterfazUsuario {
         // Cargar las rutinas predefinidas al iniciar la aplicación
         if (archivoRutinas != null && !archivoRutinas.isEmpty()) {
             try {
-                catalogo.cargarDesdeArchivo(archivoRutinas);
+                catalogo.cargarRutinasDeArchivo(archivoRutinas, maxEjercicios, maxEstiramientos);
                 System.out.println("Rutinas cargadas correctamente.");
             } catch (Exception e) {
                 System.out.println("No se pudieron cargar las rutinas: " + e.getMessage());
@@ -56,13 +56,18 @@ public class InterfazUsuario {
             System.out.print("Selecciona una opción: ");
 
             while (!scanner.hasNextInt()) {
+                if (!scanner.hasNextLine()){
+                    return;
+                }
                 System.out.println("Por favor, introduce un número válido.");
                 scanner.nextLine();
                 System.out.print("Selecciona una opción: ");
             }
 
             opcion = scanner.nextInt();
-            scanner.nextLine();
+            if (scanner.hasNextLine()){
+                scanner.nextLine();
+            }
 
             switch (opcion) {
                 case 1:
