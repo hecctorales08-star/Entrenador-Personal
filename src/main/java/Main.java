@@ -15,16 +15,19 @@ public class Main {
         int maxRutinasEnCatalogo;
 
         // Validar el primer argumento
+        // Validar el primer argumento
         try {
             maxEjercicios = Integer.parseInt(args[0]);
 
             if (maxEjercicios <= 0) {
                 System.out.println("Error: El número máximo de ejercicios debe ser mayor que cero.");
+                System.out.println("Uso: java Main <maxEjercicios> <maxEstiramientos> <maxRutinasEnCatalogo> [archivoRutinas]");
                 return;
             }
 
         } catch (NumberFormatException e) {
             System.out.println("Error: El primer argumento debe ser un número entero.");
+            System.out.println("Uso: java Main <maxEjercicios> <maxEstiramientos> <maxRutinasEnCatalogo> [archivoRutinas]");
             return;
         }
 
@@ -34,11 +37,13 @@ public class Main {
 
             if (maxEstiramientos <= 0) {
                 System.out.println("Error: El número máximo de estiramientos debe ser mayor que cero.");
+                System.out.println("Uso: java Main <maxEjercicios> <maxEstiramientos> <maxRutinasEnCatalogo> [archivoRutinas]");
                 return;
             }
 
         } catch (NumberFormatException e) {
             System.out.println("Error: El segundo argumento debe ser un número entero.");
+            System.out.println("Uso: java Main <maxEjercicios> <maxEstiramientos> <maxRutinasEnCatalogo> [archivoRutinas]");
             return;
         }
 
@@ -48,11 +53,13 @@ public class Main {
 
             if (maxRutinasEnCatalogo <= 0) {
                 System.out.println("Error: El número máximo de rutinas debe ser mayor que cero.");
+                System.out.println("Uso: java Main <maxEjercicios> <maxEstiramientos> <maxRutinasEnCatalogo> [archivoRutinas]");
                 return;
             }
 
         } catch (NumberFormatException e) {
             System.out.println("Error: El tercer argumento debe ser un número entero.");
+            System.out.println("Uso: java Main <maxEjercicios> <maxEstiramientos> <maxRutinasEnCatalogo> [archivoRutinas]");
             return;
         }
 

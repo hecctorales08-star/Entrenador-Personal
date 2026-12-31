@@ -37,7 +37,7 @@ public class Rutina {
 
     public boolean agregarEjercicio(String ejercicio) {
         if (ejerciciosCompletos()) {
-            System.out.println("Error: No se pueden añadir más ejercicios. La rutina está completa.");
+            System.out.println("No se pueden añadir más ejercicios.");
             return false;
         }
 
@@ -49,7 +49,7 @@ public class Rutina {
 
     public boolean agregarEstiramiento(String estiramiento) {
         if (estiramientosCompletos()) {
-            System.out.println("Error: No se pueden añadir más estiramientos. La rutina está completa.");
+            System.out.println("No se pueden añadir más estiramientos.");
             return false;
         }
 
@@ -86,7 +86,7 @@ public class Rutina {
 
         resultado += "Estiramientos:\n";
         for (int i = 0; i < numEstiramientos; i++) {
-            resultado += "- " + estiramientos[i] + "\n";
+            resultado += (i + 1) + ". " + estiramientos[i] + "\n";
         }
 
         return resultado;
